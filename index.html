@@ -1,0 +1,1166 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Secret — Ꮪ ʜ ᴜ ʙ ʜ ᴀ ꜱ ʀ ɪ᪻ͥᷱ᷍ 🦋⃟💗᪲᪲᪲</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #130516;
+      --bg-crimson: #320b2e;
+      --rose: #ff4d8d;
+      --rose-soft: #ff9ebb;
+      --gold: #ffd166;
+      --cream: #fff6fa;
+      --muted: #f4cde1;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 206, 232, 0.24);
+      --velvet-shadow: rgba(9, 2, 13, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 93, 158, 0.24), transparent 52%),
+        radial-gradient(circle at 18% 85%, rgba(255, 209, 102, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 0%, #4b113c 0%, var(--bg-crimson) 45%, var(--bg-deep) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Cinematic vignette & subtle analog grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(circle at center, transparent 48%, var(--velvet-shadow) 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.055;
+      background-image: radial-gradient(rgba(255, 246, 250, 0.75) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+      animation: grainShift 1.4s steps(2) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-1.5px, 1px); }
+      100% { transform: translate(1px, -1.5px); }
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      top: -36px;
+      font-size: 18px;
+      animation: heartDrift linear infinite;
+      opacity: 0.72;
+    }
+
+    @keyframes heartDrift {
+      0% { transform: translateY(-36px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(105vh) translateX(42px) rotate(300deg); opacity: 0; }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      backdrop-filter: blur(14px);
+      background: rgba(19, 5, 22, 0.76);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.94); }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+      color: #240514;
+      box-shadow: 0 8px 24px rgba(255, 77, 141, 0.4);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd166, #ffe9a8);
+      color: #271403;
+      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.32);
+    }
+
+    .btn-glass {
+      background: var(--glass);
+      color: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+      min-height: calc(100vh - 66px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* Free-navigation step pills (no spoilers, no locks) */
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-pill.active {
+      background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+      color: #240514;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255, 77, 141, 0.35);
+    }
+
+    .stage {
+      display: none;
+      animation: stageCinemaIn 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stage.active { display: block; }
+
+    @keyframes stageCinemaIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 224, 130, 0.25);
+      text-align: center;
+    }
+
+    .name-display {
+      font-size: clamp(22px, 5vw, 31px);
+      font-weight: 700;
+      color: #ffd9ec;
+      word-break: break-word;
+      text-shadow: 0 0 24px rgba(255, 77, 141, 0.5);
+    }
+
+    .pin-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .pin-box {
+      width: 54px;
+      height: 62px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .pin-box:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.25);
+    }
+
+    .crown-holder {
+      position: relative;
+      width: 154px;
+      height: 154px;
+      margin: 10px auto 18px;
+    }
+
+    .crown-icon {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 44px;
+      z-index: 4;
+      animation: crownBob 2.3s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(255, 209, 102, 0.7));
+    }
+
+    @keyframes crownBob {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-5deg); }
+      50% { transform: translateX(-50%) translateY(-8px) rotate(5deg); }
+    }
+
+    .profile-ring {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 38px rgba(255, 77, 141, 0.65);
+      animation: ringPulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .cd-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 6px;
+    }
+
+    .cd-val { font-size: 26px; font-weight: 700; color: var(--gold); }
+    .cd-label { font-size: 12px; color: var(--muted); }
+
+    /* Staggered line-by-line letter reveal */
+    .letter-paper {
+      background: linear-gradient(165deg, #fff5f9, #ffe2ee);
+      color: #2b0e20;
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: left;
+      line-height: 1.95;
+      font-size: 17px;
+      box-shadow: inset 0 0 0 2px rgba(255, 77, 141, 0.25);
+    }
+
+    .letter-line {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      filter: blur(4px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+      margin-bottom: 10px;
+    }
+
+    .letter-line.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      text-align: right;
+      font-weight: 700;
+      color: #9e1856;
+      word-break: break-word;
+    }
+
+    /* 4 Polaroid gallery */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .polaroid-item {
+      background: #fff;
+      color: #23101a;
+      padding: 10px 10px 16px;
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      animation: polaroidFloat 4s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid-item:nth-child(even) { animation-delay: -2s; }
+    .polaroid-item:hover { transform: scale(1.03) rotate(0deg); }
+
+    @keyframes polaroidFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+      50% { transform: translateY(-6px) rotate(1.3deg); }
+    }
+
+    .polaroid-item img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .polaroid-cap {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* Bear hug */
+    .bears-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 34px;
+      font-size: 82px;
+      margin: 22px 0;
+      transition: gap 0.55s ease;
+    }
+
+    .bears-stage.hugged { gap: 0; }
+    .bear-unit { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bears-stage.hugged .bear-boy { transform: translateX(28px) scale(1.14) rotate(8deg); }
+    .bears-stage.hugged .bear-girl { transform: translateX(-28px) scale(1.14) rotate(-8deg); }
+
+    .speech-bubble {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Funny moment */
+    .funny-photo {
+      width: min(330px, 100%);
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      margin: 16px auto;
+      display: block;
+      animation: funnyWiggle 2.5s ease-in-out infinite;
+    }
+
+    @keyframes funnyWiggle {
+      0%, 100% { transform: rotate(-2.5deg) scale(1); }
+      50% { transform: rotate(2.5deg) scale(1.04); }
+    }
+
+    .nav-dock {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stage-counter { font-size: 13px; color: var(--muted); text-align: center; flex: 1; }
+
+    /* Decorated pink gradient per-scene next-page button (never stuck in one corner) */
+    .scene-nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: rgba(255, 110, 172, 0.08);
+      border: 1px solid rgba(255, 182, 217, 0.3);
+      box-shadow: inset 0 0 24px rgba(255, 93, 158, 0.12);
+    }
+
+    .scene-nav-wrap.align-center { justify-content: center; }
+    .scene-nav-wrap.align-left { justify-content: flex-start; padding-left: 18px; }
+    .scene-nav-wrap.align-right { justify-content: flex-end; padding-right: 18px; }
+    .scene-nav-wrap.align-offset-left { justify-content: center; padding-right: 12%; }
+    .scene-nav-wrap.align-offset-right { justify-content: center; padding-left: 12%; }
+
+    .btn-pink-fancy {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff5d9e 0%, #ff9ebb 52%, #ffd6e8 100%);
+      color: #2b0619;
+      border: 1.5px solid rgba(255, 232, 244, 0.85);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow:
+        0 10px 28px rgba(255, 93, 158, 0.48),
+        0 0 0 3px rgba(255, 158, 187, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      animation: pinkGlowPulse 2.8s ease-in-out infinite;
+    }
+
+    .btn-pink-fancy::before {
+      content: "💗";
+      margin-right: 6px;
+      font-size: 13px;
+    }
+
+    .btn-pink-fancy::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-22deg);
+      animation: pinkShimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes pinkGlowPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(255, 93, 158, 0.45), 0 0 0 3px rgba(255, 158, 187, 0.2); }
+      50% { box-shadow: 0 14px 36px rgba(255, 93, 158, 0.72), 0 0 0 5px rgba(255, 214, 232, 0.32); }
+    }
+
+    @keyframes pinkShimmer {
+      0% { left: -75%; }
+      55%, 100% { left: 135%; }
+    }
+
+    /* Admin modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: #220b2d;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .msg-line { margin-top: 10px; font-size: 14px; color: var(--gold); }
+
+    .admin-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #7ef2a6);
+      color: #072212;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .preload-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <header class="topbar">
+    <button class="btn btn-glass" id="musicToggleBtn" onclick="toggleMusic()">🎵 মিউজিক: অফ</button>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-gold" onclick="launchFireworksBurst(5)">🎆 আতশবাজি</button>
+      <button class="btn btn-glass" onclick="openAdminModal()">🔐 অ্যাডমিন</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div>
+      <!-- Free-navigation pills with minimalist Roman scene markers (no spoilers) -->
+      <nav class="step-nav" id="stepNav" style="display:none;">
+        <button class="step-pill active" data-stage="1" onclick="goToStage(1)">I</button>
+        <button class="step-pill" data-stage="2" onclick="goToStage(2)">II</button>
+        <button class="step-pill" data-stage="3" onclick="goToStage(3)">III</button>
+        <button class="step-pill" data-stage="4" onclick="goToStage(4)">IV</button>
+        <button class="step-pill" data-stage="5" onclick="goToStage(5)">V</button>
+        <button class="step-pill" data-stage="6" onclick="goToStage(6)">VI</button>
+      </nav>
+
+      <!-- STAGE 0: PIN Lock -->
+      <section class="stage active" id="stage-0">
+        <div class="glass-card">
+          <div style="font-size:48px; margin-bottom:8px;">🔒💗</div>
+          <h1 class="name-display">Ꮪ ʜ ᴜ ʙ ʜ ᴀ ꜱ ʀ ɪ᪻ͥᷱ᷍ 🦋⃟💗᪲᪲᪲</h1>
+          <p style="color:var(--muted); margin-top:6px;">২০২৭-এর ছোট্ট একটা রহস্য খুলতে PIN দাও</p>
+          <div class="pin-row">
+            <input type="password" maxlength="1" inputmode="numeric" class="pin-box" aria-label="PIN 1">
+            <input type="password" maxlength="1" inputmode="numeric" class="pin-box" aria-label="PIN 2">
+            <input type="password" maxlength="1" inputmode="numeric" class="pin-box" aria-label="PIN 3">
+            <input type="password" maxlength="1" inputmode="numeric" class="pin-box" aria-label="PIN 4">
+          </div>
+          <button class="btn btn-rose" onclick="unlockWithPin()">ভেতরে চল 🎆</button>
+          <div class="msg-line" id="pinFeedback"></div>
+        </div>
+      </section>
+
+      <!-- STAGE 1: Profile, Crown & Live Clock -->
+      <section class="stage" id="stage-1">
+        <div class="glass-card">
+          <div class="crown-holder">
+            <div class="crown-icon">👑</div>
+            <img
+              class="profile-ring"
+              src="https://i.ibb.co/Kcwmxp9Q/IMG-20261213-WA0004-2.jpg"
+              alt="Shubhashri Profile"
+              onerror="this.src='https://placehold.co/320x320/320b2e/ffd166?text=Crown';"
+            >
+          </div>
+          <h2 class="name-display">Ꮪ ʜ ᴜ ʙ ʜ ᴀ ꜱ ʀ ɪ᪻ͥᷱ᷍ 🦋⃟💗᪲᪲᪲</h2>
+          <p style="color:var(--muted); margin-top:6px;">২০২৭-এর প্রথম আলোয়...</p>
+          <div class="cd-grid">
+            <div class="cd-item"><div class="cd-val" id="cdDays">00</div><div class="cd-label">দিন</div></div>
+            <div class="cd-item"><div class="cd-val" id="cdHours">00</div><div class="cd-label">ঘণ্টা</div></div>
+            <div class="cd-item"><div class="cd-val" id="cdMins">00</div><div class="cd-label">মিনিট</div></div>
+            <div class="cd-item"><div class="cd-val" id="cdSecs">00</div><div class="cd-label">সেকেন্ড</div></div>
+          </div>
+          <div class="scene-nav-wrap align-center">
+            <button class="btn btn-pink-fancy" onclick="nextStage()">ভেতরে চল ✨</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: Line-by-line staggered animated letter -->
+      <section class="stage" id="stage-2">
+        <div class="glass-card">
+          <h2 style="font-size:24px; margin-bottom:14px;">II · 🕯️</h2>
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-line" data-delay="0">শোন পাগলি, ২০২৭ চলেই এল।</div>
+            <div class="letter-line" data-delay="750">জানিস তো, তুই পাশে না থাকলেও তোর কথা ভাবলেই দিনটা কেমন যেন ভালো হয়ে যায়।</div>
+            <div class="letter-line" data-delay="1550">রাগ করিস না, অভিমান করিস না—নতুন বছরে শুধু হাসিমুখে থাকিস।</div>
+            <div class="letter-line" data-delay="2350">আমি সবসময় তোর পাশেই আছি।</div>
+            <div class="letter-line letter-sign" data-delay="3150">
+              — P  ʀ  ᴀ  ᴛ  ᴀ  ᴩꤪꤨꤪꤪꤨꤪꤪꤨꤪꤪꤨꤪꤪꤨꤪꤪꤨꤪ   🦋⃟💗᪲᪲᪲
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="btn btn-glass" onclick="replayLetterLines()">আবার পড় ↻</button>
+          </div>
+          <div class="scene-nav-wrap align-offset-right">
+            <button class="btn btn-pink-fancy" onclick="nextStage()">একটা গোপন কথা আছে 💌</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: 4 Animated Polaroids -->
+      <section class="stage" id="stage-3">
+        <div class="glass-card">
+          <h2 style="font-size:24px;">III · 🎞️</h2>
+          <p style="color:var(--muted); margin-top:6px; font-size:14px;">
+            কয়েকটা চেনা মুহূর্ত ঘুরেফিরে আসছে...
+          </p>
+          <div class="polaroid-grid">
+            <div class="polaroid-item">
+              <img src="https://i.ibb.co/zDcq8T6/IMG-20261027-WA0007.jpg" alt="Photo 1" onerror="this.src='https://placehold.co/300x380/ffe2ee/2b0e20?text=1';">
+              <div class="polaroid-cap">তুই সারাজীবন এরকম ভালো থাকিস 🙏🥲</div>
+            </div>
+            <div class="polaroid-item">
+              <img src="https://i.ibb.co/DDzccQ7z/IMG-20261021-WA0004.jpg" alt="Photo 2" onerror="this.src='https://placehold.co/300x380/ffe2ee/2b0e20?text=2';">
+              <div class="polaroid-cap">তোকে দেখলে বুকটা আমার ধকবক করে 😁😅</div>
+            </div>
+            <div class="polaroid-item">
+              <img src="https://i.ibb.co/zT9D6ywk/Snapchat-2012717347-2.jpg" alt="Photo 3" onerror="this.src='https://placehold.co/300x380/ffe2ee/2b0e20?text=3';">
+              <div class="polaroid-cap">আমাকে ভুলে গেলি নাকি 🤨 আমি ছাড়ছি না তোর পিছু 😁👍</div>
+            </div>
+            <div class="polaroid-item">
+              <img src="https://i.ibb.co/Kcwmxp9Q/IMG-20261213-WA0004-2.jpg" alt="Photo 4" onerror="this.src='https://placehold.co/300x380/ffe2ee/2b0e20?text=4';">
+              <div class="polaroid-cap">i love you khepi❤️</div>
+            </div>
+          </div>
+          <div class="scene-nav-wrap align-offset-left">
+            <button class="btn btn-pink-fancy" onclick="nextStage()">আরও একটু কাছে আয় 📸</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: Bear Hug -->
+      <section class="stage" id="stage-4">
+        <div class="glass-card">
+          <h2 style="font-size:24px;">IV · 🫂</h2>
+          <div class="bears-stage" id="bearsStage">
+            <span class="bear-unit bear-boy">🐻</span>
+            <span class="bear-unit bear-girl">🐻‍❄️</span>
+          </div>
+          <div class="speech-bubble" id="bearSpeech">তুই কি এটাতে খুশি?</div>
+          <div>
+            <button class="btn btn-rose" id="hugActionBtn" onclick="doBearHug()">জড়িয়ে ধর 🫂</button>
+          </div>
+          <div class="scene-nav-wrap align-center">
+            <button class="btn btn-pink-fancy" onclick="nextStage()">একটা হাগ নিবি? 🧸</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: Funny Moment -->
+      <section class="stage" id="stage-5">
+        <div class="glass-card">
+          <h2 style="font-size:24px;">V · 🎬</h2>
+          <img
+            class="funny-photo"
+            src="https://i.ibb.co/0LNk4FN/Screenshot-20260927-120229-2.jpg"
+            alt="Funny Moment"
+            onerror="this.src='https://placehold.co/360x360/ffd166/240514?text=Funny';"
+          >
+          <p style="font-size:17px; font-weight:700; color:#ffe8f3;">মনে আছে তো এই ফটোর কথা 😁😅</p>
+          <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="reactFunny('হাসলাম 😂')">হাসলাম 😂</button>
+            <button class="btn btn-glass" onclick="reactFunny('একটু রাগলাম 😤')">একটু রাগলাম 😤</button>
+          </div>
+          <div class="msg-line" id="funnyReactionMsg"></div>
+          <div class="scene-nav-wrap align-right">
+            <button class="btn btn-pink-fancy" onclick="nextStage()">শেষ চমকটা দেখবি? 😄</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 6: Reply -->
+      <section class="stage" id="stage-6">
+        <div class="glass-card">
+          <h2 style="font-size:24px;">VI · 💌</h2>
+          <p style="color:var(--muted); margin-top:6px; font-size:15px;">
+            তোর মনের যা ইচ্ছে লিখে পাঠিয়ে দে।
+          </p>
+          <textarea
+            id="replyTextarea"
+            placeholder="এখানে তোর মনের কথা লেখ..."
+            style="width:100%; min-height:112px; margin:16px 0; padding:14px; border-radius:18px; border:1px solid var(--border); background:rgba(255,255,255,0.09); color:#fff; font-family:inherit; font-size:16px; resize:vertical;"
+          ></textarea>
+          <button class="btn btn-rose" onclick="submitReply()">পাঠিয়ে দে 💌</button>
+          <div class="msg-line" id="replyFeedback"></div>
+          <div class="scene-nav-wrap align-left">
+            <button class="btn btn-pink-fancy" onclick="goToStage(1)">শুরুতে ফিরে চল ✨</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Compact back/counter bar (no corner-stuck next button) -->
+    <footer class="nav-dock" id="navDock" style="display:none;">
+      <button class="btn btn-glass" onclick="prevStage()">← পেছনে</button>
+      <span class="stage-counter" id="stageCounter">পাতা ১ / ৬</span>
+      <button class="btn btn-glass" onclick="launchFireworksBurst(4)">🎆 বাজি</button>
+    </footer>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <h3 style="font-size:20px; margin-bottom:10px;">🔐 অ্যাডমিন প্যানেল</h3>
+      <div id="adminLoginView">
+        <input
+          type="password"
+          id="adminPassInput"
+          placeholder="পাসওয়ার্ড দাও"
+          style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--border); background:rgba(255,255,255,0.09); color:#fff; margin-bottom:12px;"
+        >
+        <button class="btn btn-rose" onclick="loginAdmin()">লগইন</button>
+        <div class="msg-line" id="adminErr"></div>
+      </div>
+      <div id="adminDataView" style="display:none;">
+        <p style="color:var(--muted); font-size:13px;">সর্বশেষ (Last) উত্তর:</p>
+        <div id="adminLastReply" style="background:rgba(255,255,255,0.08); padding:14px; border-radius:14px; margin:10px 0; white-space:pre-wrap;"></div>
+        <button class="btn btn-glass" onclick="fetchLastReply()">রিফ্রেশ</button>
+
+        <div class="admin-section">
+          <p style="font-size:14px; font-weight:700; color:#ffd9ec; margin-bottom:6px;">🚀 Netlify / লাইভ লিংক শেয়ার</p>
+          <input
+            type="url"
+            id="netlifyUrlInput"
+            class="admin-input"
+            placeholder="https://your-site.netlify.app"
+            oninput="saveNetlifyUrl()"
+          >
+          <div class="share-actions">
+            <a id="whatsappShareLink" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" onclick="playPop(640, 320)">
+              💬 WhatsApp-এ পাঠা
+            </a>
+            <button class="btn btn-rose" onclick="copyShareLink()">📋 লিংক কপি</button>
+            <button class="btn btn-glass" onclick="nativeShareLink()">📤 অন্য অ্যাপ</button>
+          </div>
+          <div class="msg-line" id="shareFeedback"></div>
+          <p style="color:var(--muted); font-size:12px; margin-top:8px; line-height:1.5;" id="netlifyStatusNote"></p>
+        </div>
+      </div>
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn btn-glass" onclick="closeAdminModal()">বন্ধ কর</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PIN_CODE = "2027";
+    const ADMIN_PASS = "0000";
+    // Optional Firebase Realtime Database JSON URL to view replies across devices
+    const FIREBASE_REPLY_URL = "";
+    const SHARE_URL_STORAGE_KEY = "shubhasri_2027_netlify_url";
+
+    const ASSET_URLS = [
+      "https://i.ibb.co/Kcwmxp9Q/IMG-20261213-WA0004-2.jpg",
+      "https://i.ibb.co/zDcq8T6/IMG-20261027-WA0007.jpg",
+      "https://i.ibb.co/DDzccQ7z/IMG-20261021-WA0004.jpg",
+      "https://i.ibb.co/zT9D6ywk/Snapchat-2012717347-2.jpg",
+      "https://i.ibb.co/0LNk4FN/Screenshot-20260927-120229-2.jpg"
+    ];
+
+    const TOTAL_STAGES = 6;
+    let currentStage = 0;
+    let funnyReaction = "";
+    let letterTimers = [];
+    let preloadedReady = false;
+
+    // Zero-lag asset preloader & AudioContext warm-up
+    function warmUpAssets() {
+      if (preloadedReady) return;
+      preloadedReady = true;
+      ASSET_URLS.forEach((src) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+      });
+    }
+
+    function ensureAudioContext() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      warmUpAssets();
+      initShareControls();
+    });
+      }
+    }
+
+    function launchFireworksBurst(bursts = 4) {
+      playPop(680, 240);
+      const palette = ["#ff4d8d", "#ffd166", "#ff9ebb", "#fff0f6", "#c77dff"];
+      for (let b = 0; b < bursts; b++) {
+        setTimeout(() => {
+          spawnHeartBurst(
+            canvas.width * (0.18 + Math.random() * 0.64),
+            canvas.height * (0.18 + Math.random() * 0.38),
+            palette
+          );
+        }, b * 230);
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
+    // Floating hearts
+    const heartsLayer = document.getElementById("heartsLayer");
+    const icons = ["💗", "🌸", "✨", "🦋"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "floating-heart";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.animationDuration = (7 + Math.random() * 6) + "s";
+      el.style.animationDelay = (Math.random() * 7) + "s";
+      heartsLayer.appendChild(el);
+    }
+
+    // PIN
+    const pinBoxes = [...document.querySelectorAll(".pin-box")];
+    pinBoxes.forEach((box, idx) => {
+      box.addEventListener("input", () => {
+        if (box.value && idx < pinBoxes.length - 1) pinBoxes[idx + 1].focus();
+      });
+      box.addEventListener("keydown", (e) => { if (e.key === "Enter") unlockWithPin(); });
+    });
+
+    function unlockWithPin() {
+      ensureAudioContext();
+      warmUpAssets();
+      playPop();
+      const entered = pinBoxes.map(b => b.value).join("");
+      if (entered === PIN_CODE) {
+        document.getElementById("stepNav").style.display = "flex";
+        document.getElementById("navDock").style.display = "flex";
+        goToStage(1);
+        launchFireworksBurst(6);
+      } else {
+        document.getElementById("pinFeedback").textContent = "ভুল PIN! সঠিক PIN হলো 2027।";
+      }
+    }
+
+    // Free multi-stage navigation (no gates, no auto-skip)
+    function goToStage(stageNum) {
+      const prev = currentStage;
+      playPop(480, 220);
+      currentStage = ((stageNum - 1 + TOTAL_STAGES) % TOTAL_STAGES) + 1;
+
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById(`stage-${currentStage}`).classList.add("active");
+
+      document.querySelectorAll(".step-pill").forEach(pill => {
+        pill.classList.toggle("active", Number(pill.dataset.stage) === currentStage);
+      });
+
+      document.getElementById("stageCounter").textContent = `পাতা ${currentStage} / ${TOTAL_STAGES}`;
+
+      if (prev !== 0 && prev !== currentStage) {
+        launchFireworksBurst(4);
+      }
+
+      if (currentStage === 2) {
+        replayLetterLines();
+      }
+    }
+
+    function nextStage() {
+      goToStage(currentStage + 1);
+    }
+
+    function prevStage() {
+      goToStage(currentStage - 1);
+    }
+
+    // Staggered line-by-line letter reveal
+    function replayLetterLines() {
+      letterTimers.forEach(t => clearTimeout(t));
+      letterTimers = [];
+
+      const lines = [...document.querySelectorAll("#letterPaper .letter-line")];
+      lines.forEach(line => line.classList.remove("show"));
+
+      lines.forEach(line => {
+        const delay = Number(line.dataset.delay || 0);
+        const id = setTimeout(() => {
+          line.classList.add("show");
+          playPop(420, 260);
+        }, delay);
+        letterTimers.push(id);
+      });
+    }
+
+    // Bear hug
+    function doBearHug() {
+      playPop(620, 300);
+      document.getElementById("bearsStage").classList.add("hugged");
+      document.getElementById("bearSpeech").textContent = "হ্যাঁ আমি খুব খুশি 😄";
+      document.getElementById("hugActionBtn").textContent = "জড়িয়ে ধরেছে 💖";
+      launchFireworksBurst(3);
+    }
+
+    // Funny moment
+    function reactFunny(label) {
+      playPop(520, 260);
+      funnyReaction = label;
+      document.getElementById("funnyReactionMsg").textContent = `তোর রিঅ্যাকশন: ${label}`;
+    }
+
+    // Countdown
+    function updateCountdown() {
+      const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Reply save
+    async function submitReply() {
+      playPop();
+      const text = document.getElementById("replyTextarea").value.trim();
+      const feedback = document.getElementById("replyFeedback");
+      if (!text) {
+        feedback.textContent = "আগে কিছু লেখো!";
+        return;
+      }
+
+      const payload = {
+        text,
+        reaction: funnyReaction || "—",
+        time: new Date().toLocaleString("bn-IN")
+      };
+
+      try { localStorage.setItem("shubhasri_2027_last_reply", JSON.stringify(payload)); } catch (e) {}
+
+      if (FIREBASE_REPLY_URL) {
+        try {
+          await fetch(FIREBASE_REPLY_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {}
+      }
+
+      feedback.textContent = "তোর উত্তর সেভ হয়ে গেছে ✅";
+      launchFireworksBurst(5);
+    }
+
+    // Admin
+    function openAdminModal() {
+      playPop();
+      document.getElementById("adminModal").classList.add("open");
+    }
+    function closeAdminModal() {
+      playPop();
+      document.getElementById("adminModal").classList.remove("open");
+    }
+    function loginAdmin() {
+      playPop();
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === ADMIN_PASS) {
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDataView").style.display = "block";
+        fetchLastReply();
+      } else {
+        document.getElementById("adminErr").textContent = "ভুল পাসওয়ার্ড!";
+      }
+    }
+    async function fetchLastReply() {
+      const box = document.getElementById("adminLastReply");
+      let data = null;
+      if (FIREBASE_REPLY_URL) {
+        try {
+          const res = await fetch(FIREBASE_REPLY_URL);
+          if (res.ok) data = await res.json();
+        } catch (e) {}
+      }
+      if (!data) {
+        try {
+          const raw = localStorage.getItem("shubhasri_2027_last_reply");
+          if (raw) data = JSON.parse(raw);
+        } catch (e) {}
+      }
+      if (data && data.text) {
+        box.textContent = `${data.text}\nরিঅ্যাকশন: ${data.reaction || "—"}\n🕒 ${data.time}`;
+      } else {
+        box.textContent = "এখনও কোনো উত্তর আসেনি।";
+      }
+    }
+
+    // Share & Netlify link management inside Admin Panel
+    function getDefaultShareUrl() {
+      const origin = window.location.origin;
+      if (origin && origin.startsWith("http")) {
+        return window.location.href.split("#")[0];
+      }
+      return "https://your-site.netlify.app";
+    }
+
+    function getActiveShareUrl() {
+      const input = document.getElementById("netlifyUrlInput");
+      const raw = (input && input.value.trim()) || "";
+      if (raw) return raw;
+      return getDefaultShareUrl();
+    }
+
+    function buildWhatsAppMessage(url) {
+      return `Ꮪ ʜ ᴜ ʙ ʜ ᴀ ꜱ ʀ ɪ᪻ͥᷱ᷍ 🦋⃟💗᪲᪲᪲ — ২০২৭-এর ছোট্ট একটা সারপ্রাইজ ✨\nলিংক: ${url}\nPIN: 2027`;
+    }
+
+    function syncWhatsAppLink() {
+      const url = getActiveShareUrl();
+      const linkEl = document.getElementById("whatsappShareLink");
+      const noteEl = document.getElementById("netlifyStatusNote");
+      if (linkEl) {
+        linkEl.href = `https://wa.me/?text=${encodeURIComponent(buildWhatsAppMessage(url))}`;
+      }
+      if (noteEl) {
+        const isNetlify = /netlify\.app/i.test(url);
+        const isLocalFile = window.location.protocol === "file:";
+        if (isNetlify) {
+          noteEl.textContent = "Netlify লিংক সেট আছে — সব ছবি আগে থেকেই প্রিলোড হয়, তাই ল্যাগ ছাড়াই খুলবে।";
+        } else if (isLocalFile) {
+          noteEl.textContent = "এখন লোকাল ফাইলে আছে। Netlify Drop-এ index.html আপলোড করে .netlify.app লিংকটা এখানে বসাও।";
+        } else {
+          noteEl.textContent = "লাইভ লিংক প্রস্তুত। অন্য ডিভাইস থেকে রিপ্লাই দেখতে চাইলে FIREBASE_REPLY_URL সেট করো।";
+        }
+      }
+    }
+
+    function initShareControls() {
+      const input = document.getElementById("netlifyUrlInput");
+      if (!input) return;
+      let saved = "";
+      try { saved = localStorage.getItem(SHARE_URL_STORAGE_KEY) || ""; } catch (e) {}
+      input.value = saved || getDefaultShareUrl();
+      syncWhatsAppLink();
+    }
+
+    function saveNetlifyUrl() {
+      const input = document.getElementById("netlifyUrlInput");
+      if (!input) return;
+      const val = input.value.trim();
+      try {
+        if (val) localStorage.setItem(SHARE_URL_STORAGE_KEY, val);
+        else localStorage.removeItem(SHARE_URL_STORAGE_KEY);
+      } catch (e) {}
+      syncWhatsAppLink();
+    }
+
+    function copyShareLink() {
+      playPop();
+      const url = getActiveShareUrl();
+      const feedback = document.getElementById("shareFeedback");
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = url;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        if (feedback) feedback.textContent = "লিংক কপি হয়ে গেছে ✅";
+      } catch (e) {
+        if (feedback) feedback.textContent = "কপি করা যায়নি, লিংকটা ম্যানুয়ালি কপি কর।";
+      }
+    }
+
+    async function nativeShareLink() {
+      playPop();
+      const url = getActiveShareUrl();
+      const feedback = document.getElementById("shareFeedback");
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "2027 Wish — Shubhashri",
+            text: buildWhatsAppMessage(url),
+            url
+          });
+          if (feedback) feedback.textContent = "শেয়ার মেনু খুলেছে ✅";
+          return;
+        } catch (e) {}
+      }
+      copyShareLink();
+    }
+  </script>
+</body>
+</html>
+```
